@@ -1,6 +1,6 @@
 {
   "name": "vortexcalc",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "VortexCalc — a scientific calculator for Windows with expression input, history, plotting, and unit conversion.",
   "main": "out/main/index.js",
   "type": "commonjs",
