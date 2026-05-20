@@ -1,0 +1,65 @@
+{
+  "name": "vortexcalc",
+  "version": "1.0.0",
+  "description": "VortexCalc — a scientific calculator for Windows with expression input, history, plotting, and unit conversion.",
+  "main": "out/main/index.js",
+  "type": "commonjs",
+  "author": "Moayed Musa",
+  "scripts": {
+    "dev": "electron-vite",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder --win nsis --config.directories.output=release",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "mathjs": "^15.2.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "^41.2.2",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "eslint": "^10.2.1",
+    "globals": "^17.6.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.0",
+    "vite": "^7.3.2",
+    "vitest": "^3.2.4"
+  },
+  "build": {
+    "appId": "com.techyadd.vortexcalc",
+    "productName": "VortexCalc",
+    "artifactName": "VortexCalc-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}

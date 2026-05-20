@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+release/
+release2/
+.DS_Store
+Thumbs.db
+.env
